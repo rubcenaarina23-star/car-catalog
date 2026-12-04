@@ -1,0 +1,3 @@
+FROM car-catalog-backend
+WORKDIR /app
+COPY . .

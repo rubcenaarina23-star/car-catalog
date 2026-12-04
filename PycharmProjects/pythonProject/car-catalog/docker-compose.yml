@@ -1,0 +1,26 @@
+services:
+  backend:
+    image: car-catalog-backend
+    container_name: car-catalog-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # База данных сохраняется на твоём Маке
+      - ./backend/cars.db:/app/cars.db
+      # Логи тоже сохраняются
+      - ./backend/app/logs:/app/app/logs
+      - ./backend/app:/app/app
+    environment:
+      - DATABASE_URL=sqlite:///./cars.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - car-network
+
+networks:
+  car-network:
+    driver: bridge
